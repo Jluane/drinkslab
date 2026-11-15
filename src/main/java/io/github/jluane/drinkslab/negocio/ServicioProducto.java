@@ -34,9 +34,9 @@ public class ServicioProducto {
     }
 
     /**
-     * Va a repositorio para encontrar al producto que tenga al GTIN indicado
-     * @param gtin Es la cadena que queremos que tenga en GTIN
-     * @return Regresa al producto encontrado o null si no existen ningún objeto o si GTIN no tiene el formato esperado
+     * Va a repositorio para encontrar al producto que tenga al GTIN o nombre indicado
+     * @param texto Es la cadena que queremos que tenga en GTIN o en nombre
+     * @return Regresa al producto encontrado o null si no existe ningún objeto con el nombre o GTIN esperado
      */
     @Transactional(readOnly = true)
     public Producto recuperaProducto(String texto){

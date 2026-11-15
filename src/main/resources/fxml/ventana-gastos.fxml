@@ -50,7 +50,7 @@
                               <Font name="DejaVu Serif Bold" size="22.0" />
                            </font>
                         </Label>
-                        <TextField maxWidth="1.7976931348623157E308" promptText="0000.00" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
+                        <TextField fx:id="monto" maxWidth="1.7976931348623157E308" promptText="0000.00" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
                            <font>
                               <Font name="DejaVu Serif Bold" size="20.0" />
                            </font>
@@ -65,6 +65,14 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
             </VBox>
+            <Label fx:id="lblAviso" maxWidth="1.7976931348623157E308" style="-fx-text-fill: #D40000; -fx-background-color: #fad5db;" text="El monto ingresado es incorrecto.">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <padding>
+                  <Insets bottom="7.0" left="7.0" right="7.0" top="7.0" />
+               </padding>
+            </Label>
             <HBox maxWidth="1.7976931348623157E308" spacing="15.0">
                <children>
                   <VBox fillWidth="false" maxWidth="1.7976931348623157E308" spacing="3.0">
@@ -84,7 +92,7 @@
                                     <Insets left="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <ComboBox editable="true" maxWidth="1.7976931348623157E308" promptText="(Proveedor)" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS" />
+                              <ComboBox fx:id="proveedor" editable="true" maxWidth="1.7976931348623157E308" promptText="(Proveedor)" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
                         <Label text="Independientemente de si ya existe o no">
@@ -114,7 +122,7 @@
                                     <Insets left="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <TextField maxWidth="1.7976931348623157E308" promptText="Motivo del gasto" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
+                              <TextField fx:id="motivo" maxWidth="1.7976931348623157E308" promptText="Motivo del gasto" style="-fx-background-color: transparent;" HBox.hgrow="ALWAYS">
                                  <font>
                                     <Font name="Lato Regular" size="16.0" />
                                  </font>
@@ -246,7 +254,7 @@
                      </padding>
                   </Button>
                   <Region maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" styleClass="boton-claro">
+                  <Button cancelButton="true" mnemonicParsing="false" onAction="#onActionLimpiar" styleClass="boton-claro">
                      <graphic>
                         <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="3.0">
                            <children>
@@ -260,7 +268,7 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </padding>
                   </Button>
-                  <Button contentDisplay="CENTER" layoutX="906.0" layoutY="10.0" mnemonicParsing="false" styleClass="boton-generico">
+                  <Button contentDisplay="CENTER" defaultButton="true" layoutX="906.0" layoutY="10.0" mnemonicParsing="false" onAction="#onActionRegistrar" styleClass="boton-generico">
                      <graphic>
                         <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="10.0">
                            <children>
@@ -270,7 +278,7 @@
                                  </image>
                               </ImageView>
                               <Label layoutX="10.0" layoutY="10.0" styleClass="texto-boton-generico" text="Registrar Gasto" />
-                              <Label layoutX="10.0" layoutY="10.0" styleClass="texto-indicacion-tecla" text="Esc" />
+                              <Label layoutX="10.0" layoutY="10.0" styleClass="texto-indicacion-tecla" text="Enter" />
                            </children>
                         </HBox>
                      </graphic>

@@ -68,7 +68,7 @@
                         <Insets />
                      </HBox.margin>
                   </Label>
-                  <TextField fx:id="cantidad1" minWidth="75.0" onAction="#onActionCantidad" prefWidth="80.0" style="-fx-background-color: transparent;" text="XX.XX" HBox.hgrow="NEVER">
+                  <TextField fx:id="precioNuevo" minWidth="75.0" onAction="#onActionCantidad" prefWidth="80.0" style="-fx-background-color: transparent;" text="XX.XX" HBox.hgrow="NEVER">
                      <font>
                         <Font name="DejaVu Serif Bold" size="16.0" />
                      </font>
@@ -78,7 +78,7 @@
                   <Insets left="5.0" right="5.0" />
                </padding>
             </HBox>
-            <Label text="Sin cambios ($XX.XXX)" />
+            <Label fx:id="precioAnterior" text="Sin cambios ($XX.XXX)" />
          </children>
       </VBox>
       <Button focusTraversable="false" mnemonicParsing="false" onAction="#onActionEliminar" styleClass="boton-eliminar" GridPane.columnIndex="3">

@@ -1,11 +1,14 @@
 package io.github.jluane.drinkslab.presentacion.Gastos;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import io.github.jluane.drinkslab.negocio.ServicioProducto;
 import io.github.jluane.drinkslab.negocio.ServicioProveedor;
+import io.github.jluane.drinkslab.negocio.modelo.Producto;
 import io.github.jluane.drinkslab.presentacion.LectorCodigoBarras;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
@@ -18,14 +21,19 @@ public class ControlGastos {
     // ...
     // Servicios a los que llama
     private final ServicioProveedor servicioProveedor;
+    private final ServicioProducto servicioProducto;
 
     // Lector
     private final LectorCodigoBarras lectorCodigoBarras;
 
+    // Variables
+    List<Producto> productos = new ArrayList<>();
+
     @Autowired
-    public ControlGastos(VistaGastos vista, ServicioProveedor servicioProveedor, LectorCodigoBarras lectorCodigoBarras){
+    public ControlGastos(VistaGastos vista, ServicioProveedor servicioProveedor, ServicioProducto servicioProducto, LectorCodigoBarras lectorCodigoBarras){
         this.vista = vista;
         this.servicioProveedor = servicioProveedor;
+        this.servicioProducto = servicioProducto;
         this.lectorCodigoBarras = lectorCodigoBarras;
     }
 
@@ -46,7 +54,8 @@ public class ControlGastos {
      * Inicia o reinicia la HU reestableciendo los valores de todo como para una nueva venta
      */
     public void inicia(){
-        
+        vista.inicia();
+        productos.clear();
     }
 
     /**
@@ -55,6 +64,16 @@ public class ControlGastos {
     public void traerProveedores(){
         List<String> nombres = servicioProveedor.obtenerNombres();
         vista.mostrarProveedores(nombres);
+    }
+
+    public void agregarProducto(String nombre){
+        Producto producto = servicioProducto.recuperaProducto(nombre);
+        if(producto == null){
+            producto = new Producto();
+        }
+        
+        productos.add(producto);
+
     }
 
 

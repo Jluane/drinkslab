@@ -35,6 +35,8 @@ public class VistaMain {
 	private ToggleButton btnInventario;
 	@FXML
 	private ToggleButton btnCorte;
+	@FXML 
+	private ToggleButton btnGastos;
 
     // Constructor necesario para la clase
     public VistaMain(){}
@@ -138,5 +140,12 @@ public class VistaMain {
         botonPresionado.setSelected(true);
 
         control.irCorte();
+	}
+	@FXML
+	public void onActionBtnGastos(ActionEvent event){
+		ToggleButton botonPresionado = (ToggleButton) event.getSource();
+		botonPresionado.setSelected(true);
+
+		control.irGastos();
 	}
 }

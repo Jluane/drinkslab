@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import io.github.jluane.drinkslab.presentacion.Corte.ControlCorte;
+import io.github.jluane.drinkslab.presentacion.Gastos.ControlGastos;
 import io.github.jluane.drinkslab.presentacion.Inventario.ControlInventario;
 import io.github.jluane.drinkslab.presentacion.Venta.ControlVenta;
 import jakarta.annotation.PostConstruct;
@@ -17,6 +18,7 @@ public class ControlMain {
     private final ControlVenta controlVenta;
     private final ControlInventario controlInventario;
     private final ControlCorte controlCorte;
+    private final ControlGastos controlGastos;
     // Servicios a los que se conecta
     // ...
 
@@ -24,13 +26,15 @@ public class ControlMain {
     private Parent panelVenta;
     private Parent panelInventario;
     private Parent panelCorte;
+    private Parent panelGastos;
 
     @Autowired
-    public ControlMain(VistaMain vista, ControlVenta controlVenta, ControlInventario controlInventario, ControlCorte controlCorte){
+    public ControlMain(VistaMain vista, ControlVenta controlVenta, ControlInventario controlInventario, ControlCorte controlCorte, ControlGastos controlGastos){
         this.vista = vista;
         this.controlVenta = controlVenta;
         this.controlInventario = controlInventario;
         this.controlCorte = controlCorte;
+        this.controlGastos = controlGastos;
     }
 
     /**
@@ -94,5 +98,22 @@ public class ControlMain {
         // Le dice a la ventana principal que lo ponga en el centro
         vista.cambiarVista(panelCorte);
         controlCorte.inicia();
+    }
+
+    /**
+     * Pasa el control a la pantalla de gastos para que se dibuje en el centro
+     */
+    public void irGastos(){
+        // Cerramos al lector que apunta a ControlVenta
+        controlVenta.detenerLector();
+        controlInventario.detenerLector();
+
+        // Obtiene el diseño del corte
+        if(panelGastos == null)
+            panelGastos = controlGastos.obtienePanel();
+
+        // Le dice a la ventana principal que lo ponga en el centro
+        vista.cambiarVista(panelGastos);
+        controlGastos.inicia();
     }
 }

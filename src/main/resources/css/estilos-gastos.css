@@ -1,0 +1,41 @@
+.combo-box{
+    -fx-background-color: #F2F4F8;
+    -fx-font-family: "Lato";
+    -fx-font-size: 18px;
+    background-color: #F2F4F8;
+    font-family: "Lato";
+    font-size: 18px;
+}
+.combo-box .arrow-button{
+    -fx-background-color: #F2F4F8;
+    background-color: #F2F4F8;
+}
+.combo-box .arrow-button:hover{
+    -fx-background-color: #0000003d;
+    background-color: #0000003d;
+}
+.combo-box-base:editable > .text-field {
+    -fx-background-color: #F2F4F8; /* Color de fondo deseado */
+    -fx-text-fill: #000;        /* Color del texto escrito */
+    background-color: #F2F4F8;
+}
+
+.boton-modificar-producto{
+    -fx-background-color: transparent;
+    background-color: transparent;
+}
+.boton-modificar-producto:hover{
+    -fx-background-radius: 6px;
+    -fx-background-color: rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.boton-eliminar{
+    -fx-background-color: transparent;
+    -fx-background-radius: 100px;
+    background-color: transparent;
+}
+.boton-eliminar:hover{
+    -fx-background-color: rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.15);
+}

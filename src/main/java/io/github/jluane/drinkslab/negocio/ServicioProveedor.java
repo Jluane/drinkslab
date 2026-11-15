@@ -1,5 +1,6 @@
 package io.github.jluane.drinkslab.negocio;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,5 +48,20 @@ public class ServicioProveedor {
             proveedor = new Proveedor(nombre);
         }
         return proveedor;
+    }
+
+    /**
+     * Va por los nombres de todos los proveedores que están en repositorio
+     * @return Regresa un List de String con los nombres de todos los proveedores en repositorio
+     */
+    @Transactional(readOnly = true)
+    public List<String> obtenerNombres(){
+        List<Proveedor> proveedores = obtenerProveedores();
+        List<String> nombres = new ArrayList<>();
+
+        for(Proveedor proveedor : proveedores){
+            nombres.add(proveedor.getNombre());
+        }
+        return nombres;
     }
 }

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" style="-fx-background-color: white;" stylesheets="@../css/estilos-gastos.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
+      <ColumnConstraints fillWidth="false" halignment="CENTER" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
+      <ColumnConstraints fillWidth="false" halignment="RIGHT" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
+    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" percentWidth="10.0" prefWidth="100.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints fillHeight="false" percentHeight="100.0" valignment="CENTER" />
+  </rowConstraints>
+   <children>
+      <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308">
+         <children>
+            <Label fx:id="nombre" text="Producto Marca Cantidad">
+               <font>
+                  <Font name="Lato Bold" size="15.0" />
+               </font>
+            </Label>
+            <Label fx:id="codigo" layoutX="10.0" layoutY="10.0" text="############" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" fillHeight="false" style="-fx-background-color: #E0E5FF; -fx-background-radius: 6px;" GridPane.columnIndex="1">
+         <children>
+            <Button focusTraversable="false" mnemonicParsing="false" onAction="#onActionDisminuir" styleClass="boton-modificar-producto" text="-">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <TextField fx:id="cantidad" alignment="CENTER" minWidth="40.0" onAction="#onActionCantidad" prefWidth="70.0" style="-fx-background-color: transparent;" text="1" HBox.hgrow="NEVER">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </TextField>
+            <Button focusTraversable="false" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#onActionAumentar" styleClass="boton-modificar-producto" text="+">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="5.0" top="5.0" />
+         </padding>
+      </HBox>
+      <VBox alignment="CENTER_RIGHT" fillWidth="false" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_RIGHT" fillHeight="false" style="-fx-background-color: #E0E5FF; -fx-background-radius: 6px;">
+               <children>
+                  <Label text="\$">
+                     <font>
+                        <Font name="DejaVu Serif Bold" size="18.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="cantidad1" minWidth="75.0" onAction="#onActionCantidad" prefWidth="80.0" style="-fx-background-color: transparent;" text="XX.XX" HBox.hgrow="NEVER">
+                     <font>
+                        <Font name="DejaVu Serif Bold" size="16.0" />
+                     </font>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="5.0" right="5.0" />
+               </padding>
+            </HBox>
+            <Label text="Sin cambios ($XX.XXX)" />
+         </children>
+      </VBox>
+      <Button focusTraversable="false" mnemonicParsing="false" onAction="#onActionEliminar" styleClass="boton-eliminar" GridPane.columnIndex="3">
+         <graphic>
+            <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../img/icons/delete_40dp_RED.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</GridPane>

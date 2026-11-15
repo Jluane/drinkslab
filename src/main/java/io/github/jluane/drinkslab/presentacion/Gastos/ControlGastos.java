@@ -1,8 +1,11 @@
 package io.github.jluane.drinkslab.presentacion.Gastos;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import io.github.jluane.drinkslab.negocio.ServicioProveedor;
 import io.github.jluane.drinkslab.presentacion.LectorCodigoBarras;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
@@ -14,14 +17,15 @@ public class ControlGastos {
     // Controles con los que se comunica
     // ...
     // Servicios a los que llama
-    // ...
+    private final ServicioProveedor servicioProveedor;
 
     // Lector
     private final LectorCodigoBarras lectorCodigoBarras;
 
     @Autowired
-    public ControlGastos(VistaGastos vista, LectorCodigoBarras lectorCodigoBarras){
+    public ControlGastos(VistaGastos vista, ServicioProveedor servicioProveedor, LectorCodigoBarras lectorCodigoBarras){
         this.vista = vista;
+        this.servicioProveedor = servicioProveedor;
         this.lectorCodigoBarras = lectorCodigoBarras;
     }
 
@@ -44,6 +48,16 @@ public class ControlGastos {
     public void inicia(){
         
     }
+
+    /**
+     * Se encarga de ir por los nombres de todos los proveedores y mandar a mostrarlos
+     */
+    public void traerProveedores(){
+        List<String> nombres = servicioProveedor.obtenerNombres();
+        vista.mostrarProveedores(nombres);
+    }
+
+
 
     /**
      * Cierra al código de barras
